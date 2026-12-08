@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zcash Memo Inspector</title>
+<meta name="description" content="Decode and encode Zcash shielded memos (ZIP 302, ZIP 321) in your browser. Nothing is sent anywhere.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <section class="card">
+    <header class="card-head">
+      <div class="head-row">
+        <span class="badge">ZIP-302</span>
+        <button id="theme" class="ghost" type="button" aria-label="Switch light or dark theme">Theme</button>
+      </div>
+      <h1>Memo Inspector</h1>
+      <p class="sub">Read a Zcash memo from hex, base64 or a payment link, or write one and see how many of its 512 bytes you use</p>
+    </header>
+
+    <div class="card-body">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-inspect" aria-selected="true" aria-controls="panel-inspect">Inspect a memo</button>
+        <button role="tab" id="tab-encode" aria-selected="false" aria-controls="panel-encode">Write a memo</button>
+      </div>
+
+      <div id="panel-inspect" role="tabpanel" aria-labelledby="tab-inspect">
+        <label class="field-label" for="in">Memo as hex, base64, or a <code>zcash:</code> link / <code>memo=</code> value</label>
+        <textarea id="in" class="mono" rows="4" spellcheck="false" autocomplete="off" placeholder="e.g. VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg  or  54686973...  or  zcash:zs1...?amount=1&amp;memo=..."></textarea>
+        <div class="row">
+          <label class="inline" for="fmt">Format</label>
+          <select id="fmt">
+            <option value="auto">Auto-detect</option>
+            <option value="hex">Hex</option>
+            <option value="base64">Base64</option>
+            <option value="zip321">Base64url (ZIP 321 memo=)</option>
+          </select>
+          <span class="muted small" id="detected"></span>
+        </div>
+        <div class="examples">
+          <span class="muted small">Try:</span>
+          <button type="button" class="chip" data-ex="zip321">ZIP 321 example</button>
+          <button type="button" class="chip" data-ex="unicode">Unicode</button>
+          <button type="button" class="chip" data-ex="empty">No memo (0xF6)</button>
+          <button type="button" class="chip" data-ex="arbitrary">Arbitrary data (0xFF)</button>
+          <button type="button" class="chip" data-ex="future">Future format</button>
+          <button type="button" class="chip" data-ex="invalid">Invalid UTF-8</button>
+        </div>
+        <div id="out" aria-live="polite"></div>
+      </div>
+
+      <div id="panel-encode" role="tabpanel" aria-labelledby="tab-encode" hidden>
+        <label class="field-label" for="txt">Memo text</label>
+        <textarea id="txt" rows="5" spellcheck="false" placeholder="Type or paste your memo"></textarea>
+        <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+        <div class="row between">
+          <span id="count" class="count">0 / 512 bytes</span>
+          <span id="chars" class="muted small"></span>
+        </div>
+        <div id="enc" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">
+    Runs entirely in your browser; nothing is sent anywhere.
+    <a href="https://github.com/apeirs/memo-inspector">Source and tests</a> ·
+    <a href="https://zips.z.cash/zip-0302">ZIP 302</a> ·
+    <a href="https://zips.z.cash/zip-0321">ZIP 321</a>
+  </footer>
+</main>
+</body>
+</html>
